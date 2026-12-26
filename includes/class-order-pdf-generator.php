@@ -33,22 +33,45 @@ readonly class Order_PDF_Generator {
     }
 
     /**
-     * Return the rendered HTML (public access for inline preview).
+     * Print the full HTML document (inline preview).
+     *
+     * The template escapes every value where it prints it.
      */
-    public function render_html_public(): string {
-        return $this->render_html();
+    public function output_html(): void {
+        $this->output_template('order-pdf-template.php');
+    }
+
+    /**
+     * Print only the <style> block of the template (bulk print <head>).
+     */
+    public function output_styles(): void {
+        $this->output_template('order-pdf-styles.php');
+    }
+
+    /**
+     * Print only the body content of the template (one order in bulk print).
+     */
+    public function output_body(): void {
+        $this->output_template('order-pdf-body.php');
     }
 
     /**
      * Build the HTML for the PDF from the template.
      */
     private function render_html(): string {
+        ob_start();
+        $this->output_template('order-pdf-template.php');
+        return ob_get_clean();
+    }
+
+    /**
+     * Include a template file with $order and $data in scope.
+     */
+    private function output_template(string $file): void {
         $order = $this->order;
         $data  = $this->gather_order_data();
 
-        ob_start();
-        include OPW_PLUGIN_DIR . 'templates/order-pdf-template.php';
-        return ob_get_clean();
+        include OPW_PLUGIN_DIR . 'templates/' . $file;
     }
 
     /**

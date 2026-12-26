@@ -150,7 +150,7 @@ class Order_Printing {
 
         $generator = new Order_PDF_Generator($order);
         header('Content-Type: text/html; charset=UTF-8');
-        echo $generator->render_html_public();
+        $generator->output_html();
         exit;
     }
 
@@ -216,45 +216,32 @@ class Order_Printing {
         }
         delete_transient($key);
 
-        $parts = [];
+        $generators = [];
         foreach ($ids as $id) {
             $order = wc_get_order($id);
             if (!$order) {
                 continue;
             }
-            $generator = new Order_PDF_Generator($order);
-            $parts[]   = $generator->render_html_public();
+            $generators[] = new Order_PDF_Generator($order);
         }
 
-        if (empty($parts)) {
+        if (empty($generators)) {
             wp_die(-1);
-        }
-
-        // Extract <body> content from each rendered HTML and combine with page breaks.
-        $bodies = [];
-        foreach ($parts as $html) {
-            if (preg_match('/<body[^>]*>(.*)<\/body>/s', $html, $m)) {
-                $bodies[] = $m[1];
-            }
-        }
-
-        if (empty($bodies)) {
-            wp_die(-1);
-        }
-
-        // Use the first template's <head> for styles.
-        $head = '';
-        if (preg_match('/<head[^>]*>(.*)<\/head>/s', $parts[0], $m)) {
-            $head = $m[1];
         }
 
         header('Content-Type: text/html; charset=UTF-8');
-        echo '<!DOCTYPE html><html><head>' . $head . '</head><body>';
 
-        foreach ($bodies as $i => $body) {
+        // Use the first template's styles for the <head>.
+        echo '<!DOCTYPE html><html><head><meta charset="utf-8">';
+        $generators[0]->output_styles();
+        echo '</head><body>';
+
+        // Print each order's body content, separated by page breaks.
+        foreach ($generators as $i => $generator) {
             // page-break-before on all but the first avoids a trailing blank page.
-            $style = $i > 0 ? ' style="page-break-before: always;"' : '';
-            echo '<div' . $style . '>' . $body . '</div>';
+            echo $i > 0 ? '<div style="page-break-before: always;">' : '<div>';
+            $generator->output_body();
+            echo '</div>';
         }
 
         echo '</body></html>';
@@ -319,8 +306,7 @@ class Order_Printing {
             $ajax_base  = admin_url('admin-ajax.php');
             // Only allow URLs that point to our own admin-ajax.php endpoint.
             if (strncmp($decoded, $ajax_base, strlen($ajax_base)) === 0) {
-                $print_url = esc_url($decoded);
-                echo '<iframe id="opw-bulk-frame" src="' . $print_url . '" style="position:absolute;left:-9999px;width:0;height:0;border:none;"></iframe>';
+                echo '<iframe id="opw-bulk-frame" src="' . esc_url($decoded) . '" style="position:absolute;left:-9999px;width:0;height:0;border:none;"></iframe>';
                 echo '<script>
                     document.getElementById("opw-bulk-frame").onload = function(){
                         var win = this.contentWindow;
