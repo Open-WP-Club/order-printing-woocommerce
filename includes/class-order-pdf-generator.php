@@ -80,17 +80,34 @@ readonly class Order_PDF_Generator {
     private function gather_order_data(): array {
         $order = $this->order;
 
+        // Line prices are shown before discounts, as WooCommerce shows them,
+        // so unit price x quantity matches the line; discounts are a total row.
+        $incl_tax = 'incl' === get_option('woocommerce_tax_display_cart');
+        $currency = ['currency' => $order->get_currency()];
+
         $items = [];
         foreach ($order->get_items() as $item) {
             $product  = $item->get_product();
-            $qty      = $item->get_quantity();
-            $line_total = $item->get_total();
             $items[] = [
                 'name'       => $item->get_name(),
                 'sku'        => $product ? $product->get_sku() : '',
-                'quantity'   => $qty,
-                'unit_price' => wc_price($qty ? $line_total / $qty : $line_total),
+                'quantity'   => $item->get_quantity(),
+                'unit_price' => wc_price($order->get_item_subtotal($item, $incl_tax, true), $currency),
                 'total'      => $order->get_formatted_line_subtotal($item),
+            ];
+        }
+
+        // The rows WooCommerce prints under an order in emails and My Account:
+        // subtotal, discount, shipping, fees, taxes, refunds and total.
+        $totals = [];
+        foreach ($order->get_order_item_totals() as $key => $row) {
+            if ('payment_method' === $key) {
+                continue;
+            }
+            $totals[] = [
+                'key'   => $key,
+                'label' => rtrim(wp_strip_all_tags($row['label']), ':'),
+                'value' => $row['value'],
             ];
         }
 
@@ -121,8 +138,9 @@ readonly class Order_PDF_Generator {
             'items'           => $items,
             'subtotal'        => $order->get_subtotal_to_display(),
             'shipping_total'  => $order->get_shipping_to_display(),
-            'tax_total'       => wc_price($order->get_total_tax()),
+            'tax_total'       => wc_price($order->get_total_tax(), $currency),
             'total'           => $order->get_formatted_order_total(),
+            'totals'          => $totals,
             'customer_note'   => $order->get_customer_note(),
         ];
     }

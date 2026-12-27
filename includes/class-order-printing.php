@@ -24,8 +24,11 @@ class Order_Printing {
         add_action('wp_ajax_opw_bulk_print', [$this, 'handle_bulk_print']);
         add_filter('woocommerce_get_sections_advanced', [$this, 'add_settings_section']);
         add_filter('woocommerce_get_settings_advanced', [$this, 'get_settings'], 10, 2);
+        // Orders list with HPOS, and with orders stored as posts.
         add_filter('bulk_actions-woocommerce_page_wc-orders', [$this, 'register_bulk_action']);
         add_filter('handle_bulk_actions-woocommerce_page_wc-orders', [$this, 'handle_bulk_action'], 10, 3);
+        add_filter('bulk_actions-edit-shop_order', [$this, 'register_bulk_action']);
+        add_filter('handle_bulk_actions-edit-shop_order', [$this, 'handle_bulk_action'], 10, 3);
     }
 
     /**
@@ -209,7 +212,11 @@ class Order_Printing {
 
         check_ajax_referer('opw_bulk_print');
 
-        $key = isset($_GET['batch']) ? sanitize_text_field($_GET['batch']) : '';
+        // Only the transients handle_bulk_action() creates may be read here.
+        $key = isset($_GET['batch']) ? sanitize_text_field(wp_unslash($_GET['batch'])) : '';
+        if (!preg_match('/^opw_bulk_[A-Za-z0-9]{12}$/', $key)) {
+            wp_die(-1);
+        }
         $ids = $key ? get_transient($key) : [];
         if (empty($ids) || !is_array($ids)) {
             wp_die(-1);
@@ -289,7 +296,7 @@ class Order_Printing {
      */
     public function admin_css(): void {
         $screen = get_current_screen();
-        if (!$screen || 'woocommerce_page_wc-orders' !== $screen->id) {
+        if (!$screen || !in_array($screen->id, ['woocommerce_page_wc-orders', 'edit-shop_order'], true)) {
             return;
         }
 

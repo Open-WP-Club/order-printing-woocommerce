@@ -87,24 +87,12 @@ defined('ABSPATH') || exit;
 
 <div class="totals">
     <table>
-        <tr class="subtotal-row">
-            <td><?php esc_html_e('Subtotal', 'order-printing-woocommerce'); ?></td>
-            <td><?php echo wp_kses_post($data['subtotal']); ?></td>
+        <?php foreach ($data['totals'] as $row) : ?>
+        <tr class="<?php echo esc_attr('order_total' === $row['key'] ? 'grand-total' : ('cart_subtotal' === $row['key'] ? 'subtotal-row' : 'total-row-' . $row['key'])); ?>">
+            <td><?php echo esc_html($row['label']); ?></td>
+            <td><?php echo wp_kses_post($row['value']); ?></td>
         </tr>
-        <tr>
-            <td><?php esc_html_e('Shipping', 'order-printing-woocommerce'); ?></td>
-            <td><?php echo wp_kses_post($data['shipping_total']); ?></td>
-        </tr>
-        <?php if ($order->get_total_tax() > 0) : ?>
-        <tr>
-            <td><?php esc_html_e('Tax', 'order-printing-woocommerce'); ?></td>
-            <td><?php echo wp_kses_post($data['tax_total']); ?></td>
-        </tr>
-        <?php endif; ?>
-        <tr class="grand-total">
-            <td><?php esc_html_e('Total', 'order-printing-woocommerce'); ?></td>
-            <td><?php echo wp_kses_post($data['total']); ?></td>
-        </tr>
+        <?php endforeach; ?>
     </table>
 </div>
 
