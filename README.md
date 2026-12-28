@@ -12,9 +12,9 @@ Print WooCommerce orders as clean A4 PDF documents directly from the admin panel
 
 ## Requirements
 
-- WordPress 6.0+
+- WordPress 6.8+
 - WooCommerce 7.0+
-- PHP 7.4+
+- PHP 8.2+
 
 ## Installation
 
