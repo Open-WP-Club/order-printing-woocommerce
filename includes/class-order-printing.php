@@ -285,6 +285,14 @@ class Order_Printing {
                 'css'      => 'width:400px; height:120px;',
             ],
             [
+                'title'    => __( 'Uninstall', 'order-printing-woocommerce' ),
+                'desc'     => __( 'Keep data when the plugin is deleted', 'order-printing-woocommerce' ),
+                'desc_tip' => __( 'When unticked, deleting the plugin from the Plugins screen also removes its settings and data.', 'order-printing-woocommerce' ),
+                'id'       => 'opw_keep_data',
+                'type'     => 'checkbox',
+                'default'  => 'no',
+            ],
+            [
                 'type' => 'sectionend',
                 'id'   => 'opw_printing_options',
             ],
