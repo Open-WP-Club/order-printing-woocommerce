@@ -2,6 +2,7 @@
     "name": "screeen/order-printing-woocommerce",
     "description": "Print WooCommerce orders as PDF",
     "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
     "require": {
         "php": ">=8.2",
         "dompdf/dompdf": "^3.1"
