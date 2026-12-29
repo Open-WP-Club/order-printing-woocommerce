@@ -5,7 +5,7 @@
  * Tested up to: 7.1.4
  * Plugin URI: https://github.com/Open-WP-Club/order-printing-woocommerce
  * Description: Print WooCommerce orders as PDF directly from the order edit screen.
- * Version: 1.3.1
+ * Version: 1.4.0
  * Author: OpenWPClub.com
  * Author URI: https://github.com/Open-WP-Club/
  * License: GPL-2.0-or-later
@@ -21,7 +21,7 @@
 
 defined('ABSPATH') || exit;
 
-define('OPW_VERSION', '1.3.1');
+define('OPW_VERSION', '1.4.0');
 define('OPW_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('OPW_PLUGIN_URL', plugin_dir_url(__FILE__));
 
