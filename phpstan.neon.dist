@@ -1,0 +1,10 @@
+includes:
+	- vendor/openwpclub/dev-tools/phpstan/openwpclub.neon
+	- phpstan-baseline.neon
+
+parameters:
+	paths:
+		- order-printing-woocommerce.php
+		- uninstall.php
+		- includes
+		- templates

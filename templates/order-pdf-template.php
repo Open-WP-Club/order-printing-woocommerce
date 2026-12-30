@@ -8,7 +8,7 @@
  * @var array    $data
  */
 
-defined('ABSPATH') || exit;
+defined( 'ABSPATH' ) || exit;
 ?>
 <!DOCTYPE html>
 <html>
