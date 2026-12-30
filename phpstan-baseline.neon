@@ -1,0 +1,199 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to method get_billing_email\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_billing_phone\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_currency\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_customer_note\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_date_created\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_formatted_billing_address\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_formatted_line_subtotal\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_formatted_order_total\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_formatted_shipping_address\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_item_subtotal\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_items\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_order_item_totals\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_order_number\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_payment_method_title\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_shipping_to_display\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_status\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_subtotal_to_display\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_total_tax\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Function wc_format_datetime not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Function wc_get_order_status_name not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Function wc_price not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Parameter \$order of method Screeen\\OrderPrinting\\Order_PDF_Generator\:\:__construct\(\) has invalid type WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Property Screeen\\OrderPrinting\\Order_PDF_Generator\:\:\$order has unknown class WC_Order as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-pdf-generator.php
+
+		-
+			message: '#^Call to method get_id\(\) on an unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 2
+			path: includes/class-order-printing.php
+
+		-
+			message: '#^Class WC_Order not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-printing.php
+
+		-
+			message: '#^Function wc_get_order not found\.$#'
+			identifier: function.notFound
+			count: 4
+			path: includes/class-order-printing.php
+
+		-
+			message: '#^Function wc_get_page_screen_id not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: includes/class-order-printing.php
+
+		-
+			message: '#^Parameter \$order of method Screeen\\OrderPrinting\\Order_Printing\:\:add_list_action\(\) has invalid type WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-printing.php
+
+		-
+			message: '#^Parameter \$post_or_order of method Screeen\\OrderPrinting\\Order_Printing\:\:render_meta_box\(\) has invalid type WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-order-printing.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: includes/class-order-printing.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$order contains unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: templates/order-pdf-body.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$order contains unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: templates/order-pdf-styles.php
+
+		-
+			message: '#^PHPDoc tag @var for variable \$order contains unknown class WC_Order\.$#'
+			identifier: class.notFound
+			count: 1
+			path: templates/order-pdf-template.php
