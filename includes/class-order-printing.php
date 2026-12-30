@@ -316,8 +316,12 @@ class Order_Printing {
         </style>';
 
 		// If redirected back from bulk action, load print in hidden iframe.
+		// Set by this plugin's own bulk action redirect; only an admin-ajax.php
+		// URL is used, and it is escaped when printed.
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended
 		if ( ! empty( $_GET['opw_print_url'] ) ) {
-			$decoded   = rawurldecode( sanitize_url( $_GET['opw_print_url'] ) );
+			$decoded   = rawurldecode( sanitize_url( wp_unslash( $_GET['opw_print_url'] ) ) );
+			// phpcs:enable WordPress.Security.NonceVerification.Recommended
 			$ajax_base = admin_url( 'admin-ajax.php' );
 			// Only allow URLs that point to our own admin-ajax.php endpoint.
 			if ( strncmp( $decoded, $ajax_base, strlen( $ajax_base ) ) === 0 ) {
